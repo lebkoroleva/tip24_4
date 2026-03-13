@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЕГЭ Информатика - Задание 24</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+            background-color: #FFFFFF;
+            background-image: 
+                linear-gradient(rgba(93, 108, 131, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(93, 108, 131, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #1C1C1C;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            border: 3px solid #0F1A2E;
+            border-radius: 15px;
+            background: #FFFFFF;
+            box-shadow: 5px 5px 0px #5D6C83;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(93, 108, 131, 0.05) 10px,
+                rgba(93, 108, 131, 0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .header h1 {
+            color: #0F1A2E;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            color: #5D6C83;
+            font-size: 1.2em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .task-card {
+            border: 3px solid #0F1A2E;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            background: #FFFFFF;
+            box-shadow: 5px 5px 0px #3C2E54;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 8px 8px 0px #3C2E54;
+        }
+
+        .task-header {
+            background: #0F1A2E;
+            color: #FFFFFF;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .task-header:hover {
+            background: #1a2a4a;
+        }
+
+        .task-number {
+            background: #FFFFFF;
+            color: #0F1A2E;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5em;
+            border: 3px solid #1C1C1C;
+            transition: transform 0.3s ease;
+        }
+
+        .task-card.active .task-number {
+            transform: rotate(360deg);
+        }
+
+        .task-id {
+            color: #5D6C83;
+            font-size: 0.9em;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .task-card.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .task-content {
+            padding: 25px;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .task-card.active .task-content {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .task-condition {
+            background: rgba(93, 108, 131, 0.1);
+            border-left: 5px solid #5D6C83;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .task-condition h3 {
+            color: #0F1A2E;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .explanation {
+            background: rgba(60, 46, 84, 0.1);
+            border: 2px dashed #3C2E54;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .explanation h3 {
+            color: #3C2E54;
+            margin-bottom: 10px;
+        }
+
+        /* Code Block with Syntax Highlighting */
+        .code-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .code-header {
+            background: #0F1A2E;
+            color: #FFFFFF;
+            padding: 10px 20px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid #5D6C83;
+            border-bottom: none;
+        }
+
+        .code-lang {
+            font-size: 0.9em;
+            color: #5D6C83;
+        }
+
+        .copy-btn {
+            background: #3C2E54;
+            color: #FFFFFF;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            border: 2px solid #FFFFFF;
+        }
+
+        .copy-btn:hover {
+            background: #5D6C83;
+            transform: scale(1.05);
+        }
+
+        .copy-btn.copied {
+            background: #27ae60;
+        }
+
+        .code-block {
+            background: #1C1C1C;
+            color: #FFFFFF;
+            padding: 20px;
+            border-radius: 0 0 10px 10px;
+            font-family: 'Courier New', 'Consolas', monospace;
+            overflow-x: auto;
+            border: 2px solid #5D6C83;
+            border-top: none;
+            position: relative;
+        }
+
+        .code-block pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin: 0;
+        }
+
+        /* Syntax Highlighting Colors */
+        .kw { color: #ff79c6; }      /* keyword */
+        .str { color: #f1fa8c; }     /* string */
+        .num { color: #bd93f9; }     /* number */
+        .func { color: #8be9fd; }    /* function */
+        .var { color: #ffb86c; }     /* variable */
+        .com { color: #6272a4; }     /* comment */
+        .op { color: #ff79c6; }      /* operator */
+
+        .method-badge {
+            display: inline-block;
+            background: #3C2E54;
+            color: #FFFFFF;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            border: 2px solid #1C1C1C;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .method-badge:hover {
+            background: #5D6C83;
+            transform: scale(1.05);
+        }
+
+        .answer-box {
+            background: #0F1A2E;
+            color: #FFFFFF;
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 20px;
+            border: 3px solid #3C2E54;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .answer-box::before {
+            content: '✓';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            color: #27ae60;
+            opacity: 0.5;
+        }
+
+        .answer-box span {
+            color: #0F1A2E;
+            background: #FFFFFF;
+            padding: 5px 15px;
+            border-radius: 5px;
+            margin-left: 10px;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .note {
+            background: rgba(93, 108, 131, 0.15);
+            border: 2px solid #5D6C83;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* Expand All / Collapse All Buttons */
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: #FFFFFF;
+            color: #0F1A2E;
+            border: 3px solid #0F1A2E;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 3px 3px 0px #5D6C83;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 5px 5px 0px #5D6C83;
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+            box-shadow: 2px 2px 0px #5D6C83;
+        }
+
+        .control-btn.primary {
+            background: #0F1A2E;
+            color: #FFFFFF;
+        }
+
+        /* Search Box */
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 3px solid #0F1A2E;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1em;
+            background: #FFFFFF;
+            box-shadow: 3px 3px 0px #5D6C83;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 5px 5px 0px #3C2E54;
+            border-color: #3C2E54;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2em;
+            color: #5D6C83;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(93, 108, 131, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #5D6C83;
+        }
+
+        .progress-bar {
+            background: #3C2E54;
+            height: 20px;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.1) 10px,
+                rgba(255, 255, 255, 0.1) 20px
+            );
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            color: #0F1A2E;
+            font-weight: bold;
+        }
+
+        /* Task Number Badge */
+        .task-badge {
+            display: inline-block;
+            background: #5D6C83;
+            color: #FFFFFF;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .task-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Highlight matched search text */
+        .highlight {
+            background: #f1fa8c;
+            color: #1C1C1C;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            background: #0F1A2E;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 8px 12px;
+            border-radius: 6px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+            border: 2px solid #5D6C83;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 ЕГЭ Информатика</h1>
+            <p>Задание №24 - Обработка строковых данных</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn primary" onclick="expandAll()">📖 Раскрыть все</button>
+            <button class="control-btn" onclick="collapseAll()">📕 Свернуть все</button>
+            <button class="control-btn" onclick="toggleCode()">🔤 Показать/скрыть код</button>
+        </div>
+
+        <!-- Search -->
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по задачам (номер, условие, ответ)..." oninput="searchTasks()">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+            <div class="progress-text" id="progressText">Прогресс: 0 / 13 задач</div>
+        </div>
+
+        <!-- Задача 1 -->
+        <div class="task-card" data-task="1">
+            <div class="task-header" onclick="toggleTask(this)">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="task-number">1</div>
+                    <div>
+                        <h2>Поиск подцепочки A, C, D</h2>
+                        <span class="task-id">№2516 | Файл: k7a-2.txt</span>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="task-content">
+                <div class="task-condition">
+                    <h3>📋 Условие</h3>
+                    <p>В текстовом файле k7a-2.txt находится цепочка из символов латинского алфавита A, B, C, D, E, F. Найдите длину самой длинной подцепочки, состоящей из символов A, C, D (в произвольном порядке).</p>
+                </div>
+                <div class="explanation">
+                    <h3>💡 Пояснение</h3>
+                    <p>Создаём счётчик, который увеличивается на 1, если символ является A, C или D. При встрече другого символа счётчик сбрасывается в 0. Максимальное значение счётчика — ответ.</p>
+                </div>
+                <div class="method-badge" onclick="toggleMethod(this)">Способ 1: Счётчик</div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">open</span>(<span class="str">'k7a-2.txt'</span>).<span class="func">readline</span>()
+<span class="var">c</span> = <span class="num">0</span>
+<span class="var">m</span> = []
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="func">range</span>(<span class="func">len</span>(<span class="var">s</span>)):
+    <span class="kw">if</span> <span class="var">s</span>[<span class="var">i</span>] <span class="kw">in</span> <span class="str">'ACD'</span>:
+        <span class="var">c</span> += <span class="num">1</span>
+    <span class="kw">else</span>:
+        <span class="var">c</span> = <span class="num">0</span>
+    <span class="var">m</span>.<span class="func">append</span>(<span class="var">c</span>)
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="method-badge" onclick="toggleMethod(this)">Способ 2: Список</div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">open</span>(<span class="str">'k7a-2.txt'</span>).<span class="func">readline</span>()
+<span class="var">m</span> = [<span class="num">0</span>] * <span class="func">len</span>(<span class="var">s</span>)
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="func">range</span>(<span class="func">len</span>(<span class="var">s</span>)):
+    <span class="kw">if</span> <span class="var">s</span>[<span class="var">i</span>] <span class="kw">in</span> <span class="str">'ACD'</span>:
+        <span class="var">m</span>[<span class="var">i</span>] = <span class="var">m</span>[<span class="var">i</span>-<span class="num">1</span>] + <span class="num">1</span>
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="answer-box">Ответ: <span>11</span></div>
+            </div>
+        </div>
+
+        <!-- Задача 2 -->
+        <div class="task-card" data-task="2">
+            <div class="task-header" onclick="toggleTask(this)">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="task-number">2</div>
+                    <div>
+                        <h2>Без сочетания P и R</h2>
+                        <span class="task-id">№4218 | Файл: 24-157.txt</span>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="task-content">
+                <div class="task-condition">
+                    <h3>📋 Условие</h3>
+                    <p>Текстовый файл состоит не более чем из 10⁶ символов и содержит только заглавные буквы латинского алфавита (A..Z). Определите максимальное количество идущих подряд символов, среди которых нет сочетания стоящих рядом букв P и R (в любом порядке).</p>
+                </div>
+                <div class="explanation">
+                    <h3>💡 Пояснение</h3>
+                    <p>Проверяем пары символов. Если встречается RP или PR, счётчик сбрасывается до 1 (второй символ пары начинает новую подстроку).</p>
+                </div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">open</span>(<span class="str">'24-157.txt'</span>).<span class="func">readline</span>()
+<span class="var">c</span> = <span class="num">1</span>
+<span class="var">m</span> = []
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="func">range</span>(<span class="num">1</span>, <span class="func">len</span>(<span class="var">s</span>)):
+    <span class="kw">if</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">1</span>]+<span class="var">s</span>[<span class="var">i</span>] != <span class="str">'RP'</span> <span class="kw">and</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">1</span>]+<span class="var">s</span>[<span class="var">i</span>] != <span class="str">'PR'</span>:
+        <span class="var">c</span> += <span class="num">1</span>
+    <span class="kw">else</span>:
+        <span class="var">c</span> = <span class="num">1</span>
+    <span class="var">m</span>.<span class="func">append</span>(<span class="var">c</span>)
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="answer-box">Ответ: <span>2490</span></div>
+            </div>
+        </div>
+
+        <!-- Задача 3 -->
+        <div class="task-card" data-task="3">
+            <div class="task-header" onclick="toggleTask(this)">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="task-number">3</div>
+                    <div>
+                        <h2>Различные соседние символы</h2>
+                        <span class="task-id">№2509 | Файл: 24.txt</span>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="task-content">
+                <div class="task-condition">
+                    <h3>📋 Условие</h3>
+                    <p>Текстовый файл состоит не более чем из 10⁶ символов X, Y и Z. Определите максимальное количество идущих подряд символов, среди которых каждые два соседних различны.</p>
+                </div>
+                <div class="explanation">
+                    <h3>💡 Пояснение</h3>
+                    <p>Сравниваем каждый символ с предыдущим. Если они различны — увеличиваем счётчик. Если одинаковы — сбрасываем до 1.</p>
+                </div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">open</span>(<span class="str">'24.txt'</span>).<span class="func">readline</span>()
+<span class="var">c</span> = <span class="num">1</span>
+<span class="var">m</span> = []
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="func">range</span>(<span class="num">1</span>, <span class="func">len</span>(<span class="var">s</span>)):
+    <span class="kw">if</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">1</span>] != <span class="var">s</span>[<span class="var">i</span>]:
+        <span class="var">c</span> += <span class="num">1</span>
+    <span class="kw">else</span>:
+        <span class="var">c</span> = <span class="num">1</span>
+    <span class="var">m</span>.<span class="func">append</span>(<span class="var">c</span>)
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="answer-box">Ответ: <span>35</span></div>
+            </div>
+        </div>
+
+        <!-- Задача 4 -->
+        <div class="task-card" data-task="4">
+            <div class="task-header" onclick="toggleTask(this)">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="task-number">4</div>
+                    <div>
+                        <h2>Алфавитный порядок</h2>
+                        <span class="task-id">Файл: 24_02.txt</span>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="task-content">
+                <div class="task-condition">
+                    <h3>📋 Условие</h3>
+                    <p>Текстовый файл состоит не более чем из 10⁶ символов X, Y и Z. Определите максимальное количество идущих подряд символов, расположенных в алфавитном порядке (возможно, с повторением символов).</p>
+                </div>
+                <div class="explanation">
+                    <h3>💡 Пояснение</h3>
+                    <p>Сравниваем порядковые номера символов в таблице кодировки. Если предыдущий ≤ текущему — увеличиваем счётчик.</p>
+                </div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">open</span>(<span class="str">'24_02.txt'</span>).<span class="func">readline</span>()
+<span class="var">c</span> = <span class="num">1</span>
+<span class="var">m</span> = []
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="func">range</span>(<span class="num">1</span>, <span class="func">len</span>(<span class="var">s</span>)):
+    <span class="kw">if</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">1</span>] <= <span class="var">s</span>[<span class="var">i</span>]:
+        <span class="var">c</span> += <span class="num">1</span>
+    <span class="kw">else</span>:
+        <span class="var">c</span> = <span class="num">1</span>
+    <span class="var">m</span>.<span class="func">append</span>(<span class="var">c</span>)
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="answer-box">Ответ: <span>15</span></div>
+            </div>
+        </div>
+
+        <!-- Задача 5 -->
+        <div class="task-card" data-task="5">
+            <div class="task-header" onclick="toggleTask(this)">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="task-number">5</div>
+                    <div>
+                        <h2>Без повторяющихся троек</h2>
+                        <span class="task-id">№1377 | Файл: 24_1377.txt</span>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="task-content">
+                <div class="task-condition">
+                    <h3>📋 Условие</h3>
+                    <p>Текстовый файл состоит не более чем из 10⁷ символов из набора A, B, C, D, E, F. Найдите максимальную длину подстроки, в которой ни одна тройка символов не записана два раза подряд.</p>
+                </div>
+                <div class="explanation">
+                    <h3>💡 Пояснение</h3>
+                    <p>Проверяем 6 символов сразу (две тройки). Начальное значение счётчика = 5. При обнаружении повторяющейся тройки сбрасываем до 5.</p>
+                </div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">open</span>(<span class="str">'24_1377.txt'</span>).<span class="func">readline</span>()
+<span class="var">c</span> = <span class="num">5</span>
+<span class="var">m</span> = []
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="func">range</span>(<span class="num">5</span>, <span class="func">len</span>(<span class="var">s</span>)):
+    <span class="kw">if</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">5</span>]+<span class="var">s</span>[<span class="var">i</span>-<span class="num">4</span>]+<span class="var">s</span>[<span class="var">i</span>-<span class="num">3</span>] != <span class="var">s</span>[<span class="var">i</span>-<span class="num">2</span>]+<span class="var">s</span>[<span class="var">i</span>-<span class="num">1</span>]+<span class="var">s</span>[<span class="var">i</span>]:
+        <span class="var">c</span> += <span class="num">1</span>
+    <span class="kw">else</span>:
+        <span class="var">c</span> = <span class="num">5</span>
+    <span class="var">m</span>.<span class="func">append</span>(<span class="var">c</span>)
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="answer-box">Ответ: <span>2278</span></div>
+            </div>
+        </div>
+
+        <!-- Задача 6 -->
+        <div class="task-card" data-task="6">
+            <div class="task-header" onclick="toggleTask(this)">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="task-number">6</div>
+                    <div>
+                        <h2>Убывающая подпоследовательность</h2>
+                        <span class="task-id">№3357 | Файл: 24-4.txt</span>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="task-content">
+                <div class="task-condition">
+                    <h3>📋 Условие</h3>
+                    <p>Текстовый файл содержит последовательность из строчных и заглавных букв английского алфавита и цифр. Убывающей подпоследовательностью будем называть непрерывную последовательность символов, расположенных в порядке уменьшения их номера в кодовой таблице символов ASCII.</p>
+                </div>
+                <div class="explanation">
+                    <h3>💡 Пояснение</h3>
+                    <p>Сравниваем каждый символ с предыдущим. Если предыдущий > текущего — увеличиваем счётчик. Иначе сбрасываем до 1.</p>
+                </div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">open</span>(<span class="str">'24-4.txt'</span>).<span class="func">readline</span>().<span class="func">strip</span>()
+<span class="var">c</span> = <span class="num">1</span>
+<span class="var">m</span> = []
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="func">range</span>(<span class="num">1</span>, <span class="func">len</span>(<span class="var">s</span>)):
+    <span class="kw">if</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">1</span>] > <span class="var">s</span>[<span class="var">i</span>]:
+        <span class="var">c</span> += <span class="num">1</span>
+    <span class="kw">else</span>:
+        <span class="var">c</span> = <span class="num">1</span>
+    <span class="var">m</span>.<span class="func">append</span>(<span class="var">c</span>)
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="answer-box">Ответ: <span>8</span></div>
+            </div>
+        </div>
+
+        <!-- Задача 7 -->
+        <div class="task-card" data-task="7">
+            <div class="task-header" onclick="toggleTask(this)">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="task-number">7</div>
+                    <div>
+                        <h2>Пары AA или CC</h2>
+                        <span class="task-id">№5155 | Файл: 24-204.txt</span>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="task-content">
+                <div class="task-condition">
+                    <h3>📋 Условие</h3>
+                    <p>Текстовый файл содержит строку из заглавных латинских букв A, B и C. Найдите максимальное количество подряд идущих пар символов AA или CC.</p>
+                </div>
+                <div class="explanation">
+                    <h3>💡 Пояснение</h3>
+                    <p>Нужно проверить подсчёт начиная с первого и со второго символа (пары могут пересекаться). Считаем пары, увеличивая на 1 относительно m[i-2].</p>
+                </div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">open</span>(<span class="str">'24-204.txt'</span>).<span class="func">readline</span>()
+<span class="var">m</span> = [<span class="num">0</span>] * <span class="func">len</span>(<span class="var">s</span>)
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="func">range</span>(<span class="num">1</span>, <span class="func">len</span>(<span class="var">s</span>)):
+    <span class="kw">if</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">1</span>]+<span class="var">s</span>[<span class="var">i</span>] == <span class="str">'AA'</span> <span class="kw">or</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">1</span>]+<span class="var">s</span>[<span class="var">i</span>] == <span class="str">'CC'</span>:
+        <span class="var">m</span>[<span class="var">i</span>] = <span class="var">m</span>[<span class="var">i</span>-<span class="num">2</span>] + <span class="num">1</span>
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="answer-box">Ответ: <span>1310</span></div>
+            </div>
+        </div>
+
+        <!-- Задача 8 -->
+        <div class="task-card" data-task="8">
+            <div class="task-header" onclick="toggleTask(this)">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="task-number">8</div>
+                    <div>
+                        <h2>Тройки X*X или Y*Y</h2>
+                        <span class="task-id">№5042 | Файл: 24-197.txt</span>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="task-content">
+                <div class="task-condition">
+                    <h3>📋 Условие</h3>
+                    <p>Текстовый файл содержит строку из заглавных латинских букв X, Y и Z. Определите максимальное количество идущих подряд троек символов X*X или Y*Y, где * обозначает один любой символ.</p>
+                </div>
+                <div class="explanation">
+                    <h3>💡 Пояснение</h3>
+                    <p>Проверяем тройки, сравнивая первый и третий символ (s[i-2] и s[i]). Если XX или YY — увеличиваем счётчик относительно m[i-3].</p>
+                </div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">open</span>(<span class="str">'24-197.txt'</span>).<span class="func">readline</span>()
+<span class="var">m</span> = [<span class="num">0</span>] * <span class="func">len</span>(<span class="var">s</span>)
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="func">range</span>(<span class="num">2</span>, <span class="func">len</span>(<span class="var">s</span>)):
+    <span class="kw">if</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">2</span>]+<span class="var">s</span>[<span class="var">i</span>] == <span class="str">'XX'</span> <span class="kw">or</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">2</span>]+<span class="var">s</span>[<span class="var">i</span>] == <span class="str">'YY'</span>:
+        <span class="var">m</span>[<span class="var">i</span>] = <span class="var">m</span>[<span class="var">i</span>-<span class="num">3</span>] + <span class="num">1</span>
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="answer-box">Ответ: <span>16</span></div>
+            </div>
+        </div>
+
+        <!-- Задача 9 -->
+        <div class="task-card" data-task="9">
+            <div class="task-header" onclick="toggleTask(this)">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="task-number">9</div>
+                    <div>
+                        <h2>Тройки цифра+буква+цифра</h2>
+                        <span class="task-id">№5391 | Файл: 24-215.txt</span>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="task-content">
+                <div class="task-condition">
+                    <h3>📋 Условие</h3>
+                    <p>Текстовый файл содержит строку из символов A, B, C и цифр 1, 2, 3. Определите максимальное количество идущих подряд троек символов вида «цифра+буква+цифра».</p>
+                </div>
+                <div class="explanation">
+                    <h3>💡 Пояснение</h3>
+                    <p>Проверяем три символа: s[i-2] и s[i] должны быть цифрами 1,2,3, а s[i-1] — буквой A,B,C.</p>
+                </div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">open</span>(<span class="str">'24-215.txt'</span>).<span class="func">readline</span>()
+<span class="var">m</span> = [<span class="num">0</span>] * <span class="func">len</span>(<span class="var">s</span>)
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="func">range</span>(<span class="num">2</span>, <span class="func">len</span>(<span class="var">s</span>)):
+    <span class="kw">if</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">2</span>] <span class="kw">in</span> <span class="str">'123'</span> <span class="kw">and</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">1</span>] <span class="kw">in</span> <span class="str">'ABC'</span> <span class="kw">and</span> <span class="var">s</span>[<span class="var">i</span>] <span class="kw">in</span> <span class="str">'123'</span>:
+        <span class="var">m</span>[<span class="var">i</span>] = <span class="var">m</span>[<span class="var">i</span>-<span class="num">3</span>] + <span class="num">1</span>
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="answer-box">Ответ: <span>164</span></div>
+            </div>
+        </div>
+
+        <!-- Задача 10 -->
+        <div class="task-card" data-task="10">
+            <div class="task-header" onclick="toggleTask(this)">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="task-number">10</div>
+                    <div>
+                        <h2>Комбинации XY, YZ, YZZ</h2>
+                        <span class="task-id">№5936 | Файл: 24-239.txt</span>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="task-content">
+                <div class="task-condition">
+                    <h3>📋 Условие</h3>
+                    <p>Текстовый файл состоит из заглавных букв X, Y и Z. Найдите максимальную длину подстроки, которая состоит из сочетаний XY, YZ, YZZ, записанных в произвольном порядке.</p>
+                </div>
+                <div class="explanation">
+                    <h3>💡 Пояснение</h3>
+                    <p>Проверяем пары XY, YZ (увеличиваем на 2) и тройки YZZ (увеличиваем на 3). Считаем длину в символах.</p>
+                </div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">open</span>(<span class="str">'24-239.txt'</span>).<span class="func">readline</span>()
+<span class="var">m</span> = [<span class="num">0</span>] * <span class="func">len</span>(<span class="var">s</span>)
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="func">range</span>(<span class="num">1</span>, <span class="func">len</span>(<span class="var">s</span>)):
+    <span class="kw">if</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">1</span>]+<span class="var">s</span>[<span class="var">i</span>] == <span class="str">'XY'</span> <span class="kw">or</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">1</span>]+<span class="var">s</span>[<span class="var">i</span>] == <span class="str">'YZ'</span>:
+        <span class="var">m</span>[<span class="var">i</span>] = <span class="var">m</span>[<span class="var">i</span>-<span class="num">2</span>] + <span class="num">2</span>
+    <span class="kw">if</span> <span class="var">i</span> >= <span class="num">2</span> <span class="kw">and</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">2</span>]+<span class="var">s</span>[<span class="var">i</span>-<span class="num">1</span>]+<span class="var">s</span>[<span class="var">i</span>] == <span class="str">'YZZ'</span>:
+        <span class="var">m</span>[<span class="var">i</span>] = <span class="var">m</span>[<span class="var">i</span>-<span class="num">3</span>] + <span class="num">3</span>
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="answer-box">Ответ: <span>314</span></div>
+            </div>
+        </div>
+
+        <!-- Задача 11 -->
+        <div class="task-card" data-task="11">
+            <div class="task-header" onclick="toggleTask(this)">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="task-number">11</div>
+                    <div>
+                        <h2>Строка вида A*A*A*A</h2>
+                        <span class="task-id">№5401 | Файл: 24-222.txt</span>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="task-content">
+                <div class="task-condition">
+                    <h3>📋 Условие</h3>
+                    <p>Текстовый файл содержит строку из символов A, B, C, D, E и F. Найдите максимальную длину строки вида A*A*A*A, где между буквами A расположены одинаковые группы символов, не содержащие букв A.</p>
+                </div>
+                <div class="explanation">
+                    <h3>💡 Пояснение</h3>
+                    <p>Разбиваем строку по букве A. Проверяем блоки по 3 части — если три блока равны, вычисляем длину подстроки с буквами A.</p>
+                </div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">open</span>(<span class="str">'24-222.txt'</span>).<span class="func">readline</span>()
+<span class="var">s</span> = <span class="var">s</span>.<span class="func">split</span>(<span class="str">'A'</span>)
+<span class="var">m</span> = []
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="func">range</span>(<span class="num">3</span>, <span class="func">len</span>(<span class="var">s</span>)-<span class="num">1</span>):
+    <span class="kw">if</span> <span class="var">s</span>[<span class="var">i</span>-<span class="num">2</span>] == <span class="var">s</span>[<span class="var">i</span>-<span class="num">1</span>] == <span class="var">s</span>[<span class="var">i</span>]:
+        <span class="var">m</span>.<span class="func">append</span>(<span class="func">len</span>(<span class="str">f'A{s[i-2]}A{s[i-1]}A{s[i]}A'</span>))
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="answer-box">Ответ: <span>13</span></div>
+            </div>
+        </div>
+
+        <!-- Задача 12 -->
+        <div class="task-card" data-task="12">
+            <div class="task-header" onclick="toggleTask(this)">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="task-number">12</div>
+                    <div>
+                        <h2>Максимальное число из чётных цифр</h2>
+                        <span class="task-id">№2528 | Файл: 24-1.txt</span>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="task-content">
+                <div class="task-condition">
+                    <h3>📋 Условие</h3>
+                    <p>Текстовый файл состоит из заглавных латинских букв и цифр. Определите максимальное число, состоящее только из чётных цифр.</p>
+                </div>
+                <div class="explanation">
+                    <h3>💡 Пояснение</h3>
+                    <p>Заменяем нечётные цифры на 1, буквы на пробелы. Разбиваем строку, проверяем подстроки на отсутствие 1, находим максимум.</p>
+                </div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">open</span>(<span class="str">'24-1.txt'</span>).<span class="func">readline</span>()
+<span class="kw">for</span> <span class="var">c</span> <span class="kw">in</span> <span class="str">'13579'</span>:
+    <span class="var">s</span> = <span class="var">s</span>.<span class="func">replace</span>(<span class="var">c</span>, <span class="str">'1'</span>)
+<span class="kw">for</span> <span class="var">c</span> <span class="kw">in</span> <span class="str">'QWERTYUIOPLKJHGFDSAZXCVBNM'</span>:
+    <span class="var">s</span> = <span class="var">s</span>.<span class="func">replace</span>(<span class="var">c</span>, <span class="str">''</span>)
+<span class="var">s</span> = <span class="var">s</span>.<span class="func">split</span>()
+<span class="var">m</span> = []
+<span class="kw">for</span> <span class="var">c</span> <span class="kw">in</span> <span class="var">s</span>:
+    <span class="kw">if</span> <span class="str">'1'</span> <span class="kw">not in</span> <span class="var">c</span>:
+        <span class="var">m</span>.<span class="func">append</span>(<span class="func">int</span>(<span class="var">c</span>))
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="answer-box">Ответ: <span>4444</span></div>
+            </div>
+        </div>
+
+        <!-- Задача 13 -->
+        <div class="task-card" data-task="13">
+            <div class="task-header" onclick="toggleTask(this)">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="task-number">13</div>
+                    <div>
+                        <h2>Последовательность число=число=...</h2>
+                        <span class="task-id">№7995 | Файл: 24-320.txt</span>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="task-content">
+                <div class="task-condition">
+                    <h3>📋 Условие</h3>
+                    <p>Текстовый файл содержит только десятичные цифры и знаки равенства. Определите максимальную длину последовательности вида «число1=число2=число3=...=число N», в которой нет соседних знаков «=» и хотя бы одно число равно 77.</p>
+                </div>
+                <div class="explanation">
+                    <h3>💡 Пояснение</h3>
+                    <p>Разбиваем строку по знаку =. Собираем числа в список, пока не встретится пустой элемент. Если есть 77 — вычисляем длину последовательности.</p>
+                </div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Копировать</button>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="var">s</span> = <span class="func">next</span>(<span class="func">open</span>(<span class="str">'24-320.txt'</span>))
+<span class="var">s</span> = <span class="var">s</span>.<span class="func">split</span>(<span class="str">'='</span>)
+<span class="var">c</span> = []
+<span class="var">m</span> = []
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="func">range</span>(<span class="func">len</span>(<span class="var">s</span>)):
+    <span class="kw">if</span> <span class="var">s</span>[<span class="var">i</span>] != <span class="str">''</span>:
+        <span class="var">c</span>.<span class="func">append</span>(<span class="var">s</span>[<span class="var">i</span>])
+    <span class="kw">else</span>:
+        <span class="var">c</span> = []
+    <span class="kw">if</span> <span class="str">'77'</span> <span class="kw">in</span> <span class="var">c</span>:
+        <span class="var">m</span>.<span class="func">append</span>(<span class="func">len</span>(<span class="str">'='</span>.<span class="func">join</span>(<span class="var">c</span>)))
+<span class="func">print</span>(<span class="func">max</span>(<span class="var">m</span>))</code></pre>
+                    </div>
+                </div>
+                <div class="answer-box">Ответ: <span>670</span></div>
+            </div>
+        </div>
+
+        <div class="note">
+            <strong>📌 Примечание:</strong> Все файлы должны находиться в той же директории, что и скрипт, или укажите полный путь к файлам.
+        </div>
+    </div>
+
+    <script>
+        // Toggle task card
+        function toggleTask(header) {
+            const card = header.parentElement;
+            card.classList.toggle('active');
+            updateProgress();
+        }
+
+        // Expand all
+        function expandAll() {
+            document.querySelectorAll('.task-card').forEach(card => {
+                card.classList.add('active');
+            });
+            updateProgress();
+        }
+
+        // Collapse all
+        function collapseAll() {
+            document.querySelectorAll('.task-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            updateProgress();
+        }
+
+        // Toggle code visibility
+        let codeVisible = true;
+        function toggleCode() {
+            codeVisible = !codeVisible;
+            document.querySelectorAll('.code-container').forEach(container => {
+                container.style.display = codeVisible ? 'block' : 'none';
+            });
+        }
+
+        // Copy code
+        function copyCode(btn) {
+            const code = btn.parentElement.nextElementSibling.querySelector('pre').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                btn.textContent = '✓ Скопировано!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 Копировать';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Toggle method sections
+        function toggleMethod(badge) {
+            const nextContainer = badge.nextElementSibling;
+            if (nextContainer && nextContainer.classList.contains('code-container')) {
+                nextContainer.style.display = nextContainer.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+
+        // Search functionality
+        function searchTasks() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.task-card').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = 'block';
+                    card.classList.add('active');
+                } else {
+                    card.style.display = query ? 'none' : 'block';
+                    card.classList.remove('active');
+                }
+            });
+            updateProgress();
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const total = document.querySelectorAll('.task-card').length;
+            const opened = document.querySelectorAll('.task-card.active').length;
+            const percentage = (opened / total) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = `Прогресс: ${opened} / ${total} задач`;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProgress();
+            // Hide all code containers initially if desired
+            // document.querySelectorAll('.code-container').forEach(c => c.style.display = 'none');
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'a') {
+                e.preventDefault();
+                expandAll();
+            }
+            if (e.ctrlKey && e.key === 'z') {
+                e.preventDefault();
+                collapseAll();
+            }
+        });
+    </script>
+</body>
+</html>
